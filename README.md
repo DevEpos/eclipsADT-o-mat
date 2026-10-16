@@ -206,8 +206,10 @@ eclipsec.exe -application org.eclipse.equinox.p2.director ^
   paired with the matching Eclipse release train - mixing versions causes
   core platform bundle version-range failures.
 - ADT's full feature set (`com.sap.adt.core.feature.group`, which includes
-  CDS/DDIC/debugger tooling - DevEpos's own features depend on some of these)
-  transitively requires a few EMF sub-features
+  CDS/DDIC/debugger tooling, plus the four SAP Developer Edition feature
+  groups available from the 2024-12 release train onward - DevEpos's own
+  features depend on some of these) transitively requires a few EMF
+  sub-features
   (`org.eclipse.emf.workspace.feature.group`,
   `org.eclipse.emf.databinding.edit.feature.group`,
   `org.eclipse.emf.validation.feature.group`) that are **not** bundled in the

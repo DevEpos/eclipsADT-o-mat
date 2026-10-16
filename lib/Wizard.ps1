@@ -434,10 +434,16 @@ function Install-AdtAndPlugins {
     # resolve those transitive dependencies regardless of the base package.
     $releaseTrainRepo = Expand-Template -Template 'https://download.eclipse.org/releases/{version}' -Version $EclipseVersion
 
+    $adtIUs = @($Catalog.adt.installableUnits)
+    if ($Catalog.adt.developerEditionInstallableUnits -and
+        $EclipseVersion -ge [string]$Catalog.adt.developerEditionFirstVersion) {
+        $adtIUs += @($Catalog.adt.developerEditionInstallableUnits)
+    }
+
     $items = @([PSCustomObject]@{
         ResultNames = @($Catalog.adt.name)
         Repos       = $adtRepos
-        IUs         = $Catalog.adt.installableUnits
+        IUs         = $adtIUs
     })
 
     $selectedDevEpos = @($SelectedPlugins | Where-Object { $_.publisher -eq 'DevEpos' })

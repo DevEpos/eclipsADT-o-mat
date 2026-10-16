@@ -88,6 +88,13 @@
       "org.eclipse.emf.databinding.edit.feature.group",
       "org.eclipse.emf.validation.feature.group"
     ],
+    "developerEditionInstallableUnits": [
+      "com.sap.adt.tools.bopf.devedition.feature.group",
+      "com.sap.adt.tools.hana.devedition.feature.group",
+      "com.sap.adt.wda.core.devedition.feature.group",
+      "com.sap.adt.pitools.tlf.devedition.feature.group"
+    ],
+    "developerEditionFirstVersion": "2024-12",
     "required": true
   },
   "terminalFeature": {
