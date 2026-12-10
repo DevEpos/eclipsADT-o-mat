@@ -28,8 +28,8 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: eclipse-release/${{ steps.check.outputs.version }}
           delete-branch: true
-          commit-message: 'chore: add Eclipse ${{ steps.check.outputs.version }} release'
-          title: 'chore: add Eclipse ${{ steps.check.outputs.version }} release'
+          commit-message: 'feat: add Eclipse ${{ steps.check.outputs.version }} release'
+          title: 'feat: add Eclipse ${{ steps.check.outputs.version }} release'
           body: |
             Automatically detected a new Eclipse simultaneous release train.
 

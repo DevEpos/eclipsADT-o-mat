@@ -124,6 +124,29 @@ function Test-EppReleaseAvailable {
     }
 }
 
+function Test-AdtReleaseAvailable {
+    <#
+    .SYNOPSIS
+        Confirms SAP has published an ADT p2 repository for the given version id.
+
+    .DESCRIPTION
+        Non-existent repo paths answer 404, so a HEAD request on the repo's
+        p2.index is sufficient.
+    #>
+    param(
+        [Parameter(Mandatory)] $Catalog,
+        [Parameter(Mandatory)] [string]$VersionId
+    )
+
+    $repoUrl = $Catalog.adt.repoUrlTemplate.Replace('{version}', $VersionId)
+    try {
+        $response = Invoke-WebRequest -Uri "$repoUrl/p2.index" -Method Head -UseBasicParsing
+        return $response.StatusCode -eq 200
+    } catch {
+        return $false
+    }
+}
+
 function Add-EclipseReleaseToCatalog {
     <#
     .SYNOPSIS
@@ -169,6 +192,12 @@ if (-not $platformBuild) {
 
 if (-not (Test-EppReleaseAvailable -VersionId $next.VersionId)) {
     Write-Log "Platform build $($platformBuild.Folder) exists but the epp (java/rcp) release for $($next.VersionId) is not published yet." -Level INFO
+    Write-GitHubOutput -Name 'updated' -Value 'false'
+    exit 0
+}
+
+if (-not (Test-AdtReleaseAvailable -Catalog $catalog -VersionId $next.VersionId)) {
+    Write-Log "Eclipse $($next.VersionId) is released but SAP has not published ADT for it yet." -Level INFO
     Write-GitHubOutput -Name 'updated' -Value 'false'
     exit 0
 }

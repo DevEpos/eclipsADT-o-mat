@@ -4,6 +4,14 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 permissions:
   contents: write
@@ -16,10 +24,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          ref: ${{ env.TAG }}
 
       - name: Build bundled script
         shell: pwsh
-        run: ./build/New-Bundle.ps1 -Version '${{ github.ref_name }}' -OutputPath dist/eclipsADT-o-mat.ps1
+        run: ./build/New-Bundle.ps1 -Version '${{ env.TAG }}' -OutputPath dist/eclipsADT-o-mat.ps1
 
       - name: Smoke test bundled scripts
         shell: pwsh
@@ -43,8 +52,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create '${{ github.ref_name }}'
+          gh release create '${{ env.TAG }}'
           'dist/eclipsADT-o-mat.cmd'
           'dist/eclipsADT-o-mat.ps1'
-          --title '${{ github.ref_name }}'
+          --title '${{ env.TAG }}'
           --notes-file 'dist/RELEASE_NOTES.md'
